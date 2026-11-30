@@ -3,368 +3,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M. Nazwa Kurniawan — Teknisi Siaran & FRONT END Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>M. Nazwa Kurniawan, Teknisi Siaran & FRONT END Developer</title>
+<meta name="description" content="Portofolio M. Nazwa Kurniawan, magang Teknisi Siaran & Front End Developer di TVRI Stasiun Kalimantan Selatan. Lulusan Teknik Elektronika, Teknik Audio Video.">
+<!-- Alasan desain: serif Georgia untuk nuansa siaran berita tanpa unduhan font; satu aksen merah = lampu tally on-air, relevan dengan pekerjaan; garis tipis menggantikan kartu supaya tiap bagian punya komposisi sendiri; tema mengikuti pengaturan perangkat. Status: draf tanpa DESIGN.md. -->
 <style>
-  :root{
-    --bg:#f3f4f6;
-    --surface:#ffffff;
-    --border:#e5e7eb;
-    --text:#111827;
-    --muted:#6b7280;
-    --indigo:#4f46e5;
-    --indigo-dark:#4338ca;
-    --indigo-soft:#eef2ff;
-    --green:#059669;
-    --green-soft:#ecfdf5;
-    --red:#dc2626;
-    --red-soft:#fef2f2;
-    --amber:#d97706;
-    --amber-soft:#fffbeb;
-    --teal:#0891b2;
-    --teal-soft:#ecfeff;
-    --shadow: 0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.06);
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter', sans-serif;
-    line-height:1.6;
-    overflow-x:hidden;
-  }
-  a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
-  :focus-visible{outline:2px solid var(--indigo); outline-offset:3px;}
-
-  .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; }
-
-  /* ---------- NAV ---------- */
-  header{
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    background:rgba(255,255,255,.92); backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--border);
-  }
-  .navbar{ display:flex; align-items:center; justify-content:space-between; height:68px; }
-  .brand{ font-weight:800; font-size:18px; letter-spacing:-.01em; color:var(--text); }
-  .brand span{ color:var(--indigo); }
-  nav ul{ list-style:none; display:flex; gap:4px; }
-  nav a{
-    font-size:14px; font-weight:500; color:var(--muted);
-    padding:8px 16px; border-radius:8px; transition:.15s;
-    display:flex; align-items:center;
-  }
-  nav a:hover{ color:var(--text); background:var(--bg); }
-  nav a.active{ color:#fff; background:var(--indigo); }
-  .navToggle{ display:none; background:none; border:1px solid var(--border); color:var(--text); width:38px; height:38px; border-radius:8px; font-size:18px; cursor:pointer; }
-
-  @media (max-width: 760px){
-    nav ul{
-      position:fixed; top:68px; left:0; right:0; flex-direction:column; gap:0; padding:8px;
-      background:var(--surface); border-bottom:1px solid var(--border);
-      max-height:0; overflow:hidden; transition:max-height .25s ease;
-    }
-    nav ul.open{ max-height:320px; }
-    nav a{ padding:14px 16px; border-radius:8px; }
-    .navToggle{ display:block; }
-  }
-
-  /* ---------- BADGE (status-pill style, borrowed from reference dashboard) ---------- */
-  .badge{
-    display:inline-flex; align-items:center; gap:8px;
-    font-size:12.5px; font-weight:600; color:var(--indigo);
-    background:var(--indigo-soft); border-radius:999px; padding:6px 14px;
-  }
-  .badge .dot{ width:6px; height:6px; border-radius:50%; background:var(--indigo); }
-
-  /* ---------- HERO ---------- */
-  .hero{
-    min-height:100vh; display:flex; align-items:center;
-    padding-top:110px; padding-bottom:60px;
-  }
-  .heroGrid{ display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center; }
-  @media (max-width:860px){
-    .heroGrid{ grid-template-columns:1fr; }
-    .heroGrid .panel{ max-width:320px; width:100%; margin:0 auto; }
-  }
-
-  h1.name{ font-size:clamp(38px,6vw,58px); font-weight:800; line-height:1.1; letter-spacing:-.02em; margin-top:20px; color:var(--text); }
-  .role{ margin-top:14px; font-size:15px; font-weight:600; color:var(--indigo); }
-  .tagline{ margin-top:16px; max-width:48ch; color:var(--muted); font-size:16px; }
-
-  .ctaRow{ display:flex; gap:12px; margin-top:32px; flex-wrap:wrap; }
-  .btn{
-    font-size:14px; font-weight:600; padding:12px 20px; border-radius:10px;
-    border:1px solid var(--border); transition:.15s; background:var(--surface); color:var(--text);
-  }
-  .btn.primary{ background:var(--indigo); color:#fff; border-color:var(--indigo); }
-  .btn.primary:hover{ background:var(--indigo-dark); }
-  .btn.ghost:hover{ border-color:var(--indigo); color:var(--indigo); }
-
-  /* photo card */
-  .panel{
-    background:var(--surface); border:1px solid var(--border); border-radius:20px;
-    padding:16px; box-shadow:var(--shadow);
-  }
-  .photoFrame{
-    aspect-ratio:4/5; border-radius:14px; overflow:hidden;
-    background:var(--bg);
-    border:1px solid var(--border);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .photoFrame svg{ width:56%; opacity:.5; }
-
-  /* ---------- SECTION SHELL ---------- */
-  section{ padding:88px 0; }
-  .sectionHead{ display:flex; align-items:center; gap:14px; margin-bottom:44px; flex-wrap:wrap; }
-  .sectionHead .idx{
-    font-size:13px; font-weight:700; color:var(--indigo); background:var(--indigo-soft);
-    padding:5px 12px; border-radius:999px;
-  }
-  .sectionHead h2{ font-size:clamp(28px,4vw,38px); font-weight:800; letter-spacing:-.02em; color:var(--text); }
-
-  /* ---------- ABOUT ---------- */
-  .aboutIntro{ max-width:70ch; color:var(--muted); margin-bottom:44px; font-size:16px; }
-  .roleCards{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-  @media (max-width:760px){ .roleCards{ grid-template-columns:1fr; } }
-  .roleCard{ background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:28px; box-shadow:var(--shadow); }
-  .roleCard .tag{
-    font-size:12px; font-weight:700; display:inline-block; padding:5px 12px; border-radius:999px; margin-bottom:16px;
-  }
-  .roleCard.broadcast .tag{ color:var(--indigo); background:var(--indigo-soft); }
-  .roleCard.itsupport .tag{ color:var(--teal); background:var(--teal-soft); }
-  .roleCard h3{ font-size:20px; font-weight:700; margin-bottom:14px; color:var(--text); }
-  .roleCard ul{ list-style:none; }
-  .roleCard li{ position:relative; padding-left:20px; margin-bottom:10px; color:var(--muted); font-size:14.5px; }
-  .roleCard li::before{ content:'✓'; position:absolute; left:0; color:var(--green); font-weight:700; }
-
-  .timeline{ margin-top:36px; display:flex; gap:14px; flex-wrap:wrap; }
-  .timeline .t{
-    background:var(--surface); border:1px solid var(--border); border-radius:12px;
-    padding:14px 18px; font-size:13px; color:var(--muted); box-shadow:var(--shadow);
-  }
-  .timeline .t b{ display:block; color:var(--text); font-size:14px; margin-bottom:2px; font-weight:700; }
-
-  /* ---------- PROJECTS ---------- */
-  .projGrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  @media (max-width:900px){ .projGrid{ grid-template-columns:1fr 1fr; } }
-  @media (max-width:600px){ .projGrid{ grid-template-columns:1fr; } }
-  .projCard{
-    background:var(--surface); border:1px solid var(--border); border-radius:18px;
-    padding:24px; display:flex; flex-direction:column; gap:14px; transition:.2s; box-shadow:var(--shadow);
-  }
-  .projCard:hover{ transform:translateY(-4px); box-shadow:0 12px 28px rgba(17,24,39,.10); }
-  .projNum{ font-size:12px; font-weight:700; color:var(--muted); }
-  .projCard h3{ font-size:18px; font-weight:700; color:var(--text); }
-  .projCard p{ color:var(--muted); font-size:14px; flex:1; }
-  .stackRow{ display:flex; gap:6px; flex-wrap:wrap; }
-  .stackRow span{ font-size:11px; font-weight:600; padding:4px 10px; border-radius:999px; color:var(--muted); background:var(--bg); border:1px solid var(--border); }
-  .noPhp{ color:var(--red) !important; background:var(--red-soft) !important; border-color:transparent !important; }
-  .projLink{ font-size:13px; font-weight:600; color:var(--indigo); }
-
-  /* ---------- CONTACT ---------- */
-  .contactGrid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  @media (max-width:760px){ .contactGrid{ grid-template-columns:1fr; } }
-  .contactCard{ background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:var(--shadow); }
-  .contactCard .label{ font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:.03em; }
-  .contactCard .value{ font-size:16px; font-weight:600; color:var(--text); }
-  .contactCard a.value:hover{ color:var(--indigo); }
-
-  footer{ padding:32px 0; border-top:1px solid var(--border); }
-  .footRow{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:12.5px; color:var(--muted); }
+:root{--bg:#f5f2ec;--ink:#1b1a17;--mut:#5a564e;--line:#d9d3c7;--acc:#b3141b;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#15130f;--ink:#efeae0;--mut:#a9a396;--line:#2e2a23;--acc:#ff6b5e;--on:#15130f}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}
+a,button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.w{max-width:1000px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.15}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:60px}
+nav b{font-family:Georgia,serif}
+nav ul{display:flex;gap:4px;list-style:none}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;color:var(--mut);font-size:.92rem}
+nav ul a:hover{color:var(--acc)}
+#bg{display:none;background:none;border:1px solid var(--line);color:var(--ink);font-size:1.3rem;width:44px;height:44px;border-radius:6px}
+@media(max-width:800px){#bg{display:block}nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px}nav ul.o{display:flex}}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;padding:72px 0 64px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px;padding:36px 0}}
+.k{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--mut);margin-bottom:16px}
+.k::before,.lb::before{content:"";width:10px;height:10px;background:var(--acc);border-radius:50%;flex:none}
+h1{font-size:clamp(2.4rem,6vw,4rem);letter-spacing:-.02em}
+.role{font-size:1.15rem;margin:14px 0 12px}
+.hero p{color:var(--mut);max-width:500px}
+.b{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:600;font-size:.92rem;background:none;color:var(--ink)}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn.p:hover{filter:brightness(1.1);background:var(--acc);color:var(--on)}
+.hero img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px;border:1px solid var(--line);display:block}
+section{padding:60px 0;border-top:1px solid var(--line)}
+.lb{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--acc);font-weight:700;margin-bottom:10px}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin-bottom:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:800px){.two{grid-template-columns:1fr;gap:28px}}
+.m{color:var(--mut)}
+dl{display:grid;gap:0}
+dl div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+dl div:last-child{border-bottom:1px solid var(--line)}
+dt{color:var(--mut);font-size:.88rem}
+dd{font-weight:600;overflow-wrap:anywhere}
+@media(max-width:520px){dl div{grid-template-columns:1fr;gap:2px}}
+h3{font-size:1.25rem;margin-bottom:10px}
+ul.l{list-style:none}
+ul.l li{padding:9px 0;border-top:1px solid var(--line);color:var(--mut);font-size:.95rem}
+.sk{display:grid;grid-template-columns:190px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.sk{grid-template-columns:1fr}}
+.sk b{font-family:Georgia,serif}
+.t{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:3px 10px;margin:0 6px 6px 0;font-size:.88rem}
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.pj article{padding:22px 0;border-top:1px solid var(--line)}
+.pj article:first-child{grid-column:1/-1;padding:28px 0}
+.pj article:first-child h3{font-size:1.7rem}
+.pj .n{font-size:.82rem;color:var(--acc);font-weight:700}
+.pj p{color:var(--mut);max-width:640px;margin:6px 0 12px}
+.pj a.d{font-weight:600;display:inline-block;padding:8px 0}
+@media(max-width:700px){.pj{grid-template-columns:1fr}}
+.dc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.dc:last-of-type{border-bottom:1px solid var(--line)}
+.dc h3{margin:0;font-size:1.15rem}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:.88rem}
+.off{color:var(--mut);font-size:.9rem;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<header><div class="w"><nav aria-label="Navigasi utama">
+<b>M. Nazwa Kurniawan</b>
+<button id="bg" aria-label="Buka menu" aria-expanded="false" aria-controls="mn">☰</button>
+<ul id="mn">
+<li><a href="#beranda">Beranda</a></li>
+<li><a href="#tentang">Tentang</a></li>
+<li><a href="#pendidikan">Pendidikan</a></li>
+<li><a href="#keahlian">Keahlian</a></li>
+<li><a href="#proyek">Proyek</a></li>
+<li><a href="#dokumen">Dokumen</a></li>
+<li><a href="#kontak">Kontak</a></li>
+</ul></nav></div></header>
 
-<header>
-  <div class="wrap navbar">
-    <div class="brand">M. Nazwa <span>Kurniawan</span></div>
-    <nav>
-      <ul id="navList">
-        <li><a href="#beranda" class="active">Beranda</a></li>
-        <li><a href="#tentang">Tentang</a></li>
-        <li><a href="#proyek">Proyek</a></li>
-        <li><a href="#kontak">Kontak</a></li>
-      </ul>
-    </nav>
-    <button class="navToggle" id="navToggle" aria-label="Buka menu">☰</button>
-  </div>
-</header>
+<main class="w">
+<div id="beranda" class="hero">
+<div>
+<div class="k">TVRI Stasiun Kalimantan Selatan</div>
+<h1>M. Nazwa Kurniawan</h1>
+<div class="role">Magang Teknisi Siaran & Front End Developer</div>
+<p>Menjaga siaran utama tetap mengudara dan memastikan seluruh sistem berjalan stabil. Menangani perangkat siaran, jaringan, serta sistem pendukung operasional.</p>
+<div class="b">
+<a class="btn p" href="#proyek">Lihat Proyek</a>
+<a class="btn" href="#kontak">Hubungi Saya</a>
+<a class="btn" href="CV M.NAZWA KURNIAWAN.pdf">Download CV</a>
+<a class="btn" href="TVRI 2025.png">Download Sertifikat</a>
+</div></div>
+<img src="foto-profil.jpg" width="800" height="1200" alt="M. Nazwa Kurniawan" fetchpriority="high">
+</div>
 
-<!-- ================= HERO ================= -->
-<section id="beranda" class="hero">
-  <div class="wrap heroGrid">
-    <div>
-      <span class="badge"><span class="dot"></span> TVRI Stasiun Kalimantan Selatan</span>
-      <h1 class="name">M. Nazwa<br>Kurniawan</h1>
-      <div class="role">Magang Teknisi Siaran &amp; Front End Developer</div>
-      <p class="tagline">Menjaga siaran utama tetap mengudara dan memastikan seluruh sistem berjalan stabil. Menangani perangkat siaran, jaringan, serta sistem pendukung operasional.</p>
-      <div class="ctaRow">
-        <a href="#proyek" class="btn primary">Lihat Proyek</a>
-        <a href="#kontak" class="btn ghost">Hubungi Saya</a>
-        <a href="CV M.NAZWA KURNIAWAN.pdf" download class="btn ghost">Download CV</a>
-        <a href="TVRI 2025.png" download class="btn ghost">Download Sertifikat</a>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="photoFrame">
-        <img src="naswa.png" alt="M. Nazwa Kurniawan" style="width:100%;height:100%;object-fit:cover;">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TENTANG ================= -->
 <section id="tentang">
-  <div class="wrap">
-    <div class="sectionHead">
-      <span class="idx">Tentang</span>
-      <h2>Pengalaman</h2>
-    </div>
-
-    <p class="aboutIntro">
-      Menjalani program magang menangani sisi teknis siaran televisi sekaligus infrastruktur IT di TVRI Stasiun Kalimantan Selatan.
-      Terlibat di dua bidang sekaligus: mendampingi tim memastikan sinyal siaran tetap stabil di ruang kontrol, dan membantu
-      menjaga jaringan, perangkat, serta sistem digital kantor berjalan lancar setiap hari.
-    </p>
-
-    <div class="roleCards">
-      <div class="roleCard broadcast">
-        <span class="tag">BROADCAST</span>
-        <h3>Teknisi Siaran Utama</h3>
-        <ul>
-          <li>Mengoperasikan dan merawat perangkat pemancar (transmitter) serta perangkat studio siaran</li>
-          <li>Memantau kualitas dan kestabilan sinyal siaran on-air secara real-time</li>
-          <li>Menangani switcher, VTR/server playout, dan perangkat pendukung produksi siaran</li>
-          <li>Troubleshooting cepat saat terjadi gangguan teknis selama siaran berlangsung</li>
-          <li>Melakukan perawatan berkala (preventive maintenance) perangkat broadcast</li>
-        </ul>
-      </div>
-
-      <div class="roleCard itsupport">
-        <span class="tag">IT SUPPORT</span>
-        <h3>IT Support</h3>
-        <ul>
-          <li>Mengelola dan memelihara jaringan komputer serta konektivitas kantor</li>
-          <li>Instalasi, konfigurasi, dan pemeliharaan perangkat keras &amp; lunak</li>
-          <li>Memberikan dukungan teknis harian kepada staf dan divisi lain</li>
-          <li>Mengelola server internal dan menjaga keamanan data</li>
-          <li>Mengembangkan aplikasi dan situs web internal untuk kebutuhan kantor</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline">
-      <div class="t"><b>TVRI Stasiun Kalimantan Selatan</b>September 2025</div>
-      <div class="t"><b>Peran</b>Teknisi Siaran Utama &amp; IT Support</div>
-      <div class="t"><b>Fokus</b>Broadcast Engineering · Transmitter TX</div>
-    </div>
-  </div>
+<div class="lb">Tentang</div>
+<h2>Pengalaman</h2>
+<div class="two">
+<p class="m">Menjalani program magang menangani sisi teknis siaran televisi sekaligus infrastruktur IT di TVRI Stasiun Kalimantan Selatan. Terlibat di dua bidang sekaligus: mendampingi tim memastikan sinyal siaran tetap stabil di ruang kontrol, dan membantu menjaga jaringan, perangkat, serta sistem digital kantor berjalan lancar setiap hari.</p>
+<dl>
+<div><dt>Instansi</dt><dd>TVRI Stasiun Kalimantan Selatan, September 2025</dd></div>
+<div><dt>Peran</dt><dd>Teknisi Siaran Utama & IT Support</dd></div>
+<div><dt>Fokus</dt><dd>Broadcast Engineering · Transmitter TX</dd></div>
+</dl></div>
+<div class="two" style="margin-top:44px">
+<div><div class="lb">Broadcast</div><h3>Teknisi Siaran Utama</h3>
+<ul class="l">
+<li>Mengoperasikan dan merawat perangkat pemancar (transmitter) serta perangkat studio siaran</li>
+<li>Memantau kualitas dan kestabilan sinyal siaran on-air secara real-time</li>
+<li>Menangani switcher, VTR/server playout, dan perangkat pendukung produksi siaran</li>
+<li>Troubleshooting cepat saat terjadi gangguan teknis selama siaran berlangsung</li>
+<li>Melakukan perawatan berkala (preventive maintenance) perangkat broadcast</li></ul></div>
+<div><div class="lb">IT Support</div><h3>IT Support</h3>
+<ul class="l">
+<li>Mengelola dan memelihara jaringan komputer serta konektivitas kantor</li>
+<li>Instalasi, konfigurasi, dan pemeliharaan perangkat keras & lunak</li>
+<li>Memberikan dukungan teknis harian kepada staf dan divisi lain</li>
+<li>Mengelola server internal dan menjaga keamanan data</li>
+<li>Mengembangkan aplikasi dan situs web internal untuk kebutuhan kantor</li></ul></div>
+</div>
 </section>
 
-<!-- ================= PROYEK ================= -->
+<section id="pendidikan">
+<div class="lb">Pendidikan</div>
+<h2>Latar Belakang Pendidikan</h2>
+<dl>
+<div><dt>Program Keahlian</dt><dd>Teknik Elektronika</dd></div>
+<div><dt>Kompetensi Keahlian</dt><dd>Teknik Audio Video</dd></div>
+<div><dt>Sekolah</dt><dd>SMK Negeri 1 Paringin, Kabupaten Balangan</dd></div>
+<div><dt>Tahun lulus</dt><dd>2026 (tahun ajaran 2025/2026)</dd></div>
+<div><dt>Nilai kejuruan</dt><dd>Dasar Program Keahlian 83,16 · Kompetensi Keahlian 86,00 (sumber: Surat Keterangan Lulus)</dd></div>
+</dl>
+</section>
+
+<section id="keahlian">
+<div class="lb">Keahlian</div>
+<h2>Kompetensi & Tools</h2>
+<div class="sk"><b>Broadcast & Elektronika</b><div><span class="t">Transmitter (TX)</span><span class="t">Switcher</span><span class="t">VTR / Server Playout</span><span class="t">Monitoring sinyal on-air</span><span class="t">Preventive maintenance</span><span class="t">Troubleshooting</span><span class="t">Teknik Audio Video</span></div></div>
+<div class="sk"><b>IT & Jaringan</b><div><span class="t">Jaringan komputer</span><span class="t">Server internal</span><span class="t">Instalasi hardware & software</span><span class="t">Keamanan data</span></div></div>
+<div class="sk" style="border-bottom:1px solid var(--line)"><b>Web Development</b><div><span class="t">React Js</span><span class="t">PHP</span></div></div>
+</section>
+
 <section id="proyek">
-  <div class="wrap">
-    <div class="sectionHead">
-      <span class="idx">Proyek</span>
-      <h2>Proyek IT</h2>
-    </div>
-
-    <div class="projGrid">
-      <div class="projCard">
-        <span class="projNum">PRJ.01</span>
-        <h3>Website Informasi Kontak Kepala Jurusan TITL</h3>
-        <p>Website ini dibuat sebagai media informasi dan komunikasi untuk memudahkan pembimbing industri, guru, siswa, orang tua, maupun pihak terkait lainnya dalam menghubungi Kepala Jurusan Teknik Instalasi Tenaga Listrik (TITL).</p>
-        <div class="stackRow">
-        <span class="noPhp">React Js</span>
-        </div>
-        <a href="https://smkn1paringintitl.netlify.app/" class="projLink">Lihat detail →</a>
-      </div>
-
-      <div class="projCard">
-        <span class="projNum">PRJ.02</span>
-        <h3>Sistem Trackin Keuangan </h3>
-        <p>Sistem ini Berfokus pada arsip data keuangan data yang masuk dan keluar serta dapat rekap dengan mudah</p>
-        <div class="stackRow">
-          <span class="noPhp">PHP</span>
-        </div>
-        <a href="https://transaksi-keuangan.gt.tc" class="projLink">Lihat detail →</a>
-      </div>
-
-      <div class="projCard">
-        <span class="projNum">PRJ.03</span>
-        <h3>Sistem Absensi Digital</h3>
-        <p>Aplikasi web sederhana untuk mencatat kehadiran karyawan, dibangun dengan teknologi modern dan mudah digunakan.</p>
-        <div class="stackRow">
-          <span class="noPhp">PHP</span>
-        </div>
-        <a href="http://absensi-karyawan00.gt.tc/" class="projLink">Lihat detail →</a>
-      </div>
-    </div>
-  </div>
+<div class="lb">Proyek</div>
+<h2>Proyek IT</h2>
+<div class="pj">
+<article><div class="n">PRJ.01</div><h3>Website Informasi Kontak Kepala Jurusan TITL</h3><p>Website ini dibuat sebagai media informasi dan komunikasi untuk memudahkan pembimbing industri, guru, siswa, orang tua, maupun pihak terkait lainnya dalam menghubungi Kepala Jurusan Teknik Instalasi Tenaga Listrik (TITL).</p><span class="t">React Js</span><br><a class="d" href="https://smkn1paringintitl.netlify.app/">Lihat detail →</a></article>
+<article><div class="n">PRJ.02</div><h3>Sistem Trackin Keuangan</h3><p>Sistem ini Berfokus pada arsip data keuangan data yang masuk dan keluar serta dapat rekap dengan mudah</p><span class="t">PHP</span><br><a class="d" href="https://transaksi-keuangan.gt.tc">Lihat detail →</a></article>
+<article><div class="n">PRJ.03</div><h3>Sistem Absensi Digital</h3><p>Aplikasi web sederhana untuk mencatat kehadiran karyawan, dibangun dengan teknologi modern dan mudah digunakan.</p><span class="t">PHP</span><br><a class="d" href="http://absensi-karyawan00.gt.tc/">Lihat detail →</a></article>
+</div>
 </section>
 
-<!-- ================= KONTAK ================= -->
+<section id="dokumen">
+<div class="lb">Dokumen</div>
+<h2>Surat Kelulusan & Ijazah</h2>
+<!-- TODO: unggah surat-kelulusan.pdf dan ijazah.pdf ke folder yang sama dengan index.html -->
+<div class="dc"><h3>Surat Kelulusan</h3><div class="b" style="margin:0"><a class="btn" href="surat-kelulusan.pdf" target="_blank" rel="noopener">Lihat</a><a class="btn p" href="surat-kelulusan.pdf" download>Unduh</a></div></div>
+<div class="dc"><h3>Ijazah</h3><div class="b" style="margin:0"><a class="btn" href="ijazah.pdf" target="_blank" rel="noopener">Lihat</a><a class="btn p" href="ijazah.pdf" download>Unduh</a></div></div>
+</section>
+
 <section id="kontak">
-  <div class="wrap">
-    <div class="sectionHead">
-      <span class="idx">Kontak</span>
-      <h2>Hubungi Saya</h2>
-    </div>
-
-    <div class="contactGrid">
-      <div class="contactCard">
-        <div class="label">Email</div>
-        <a class="value" href="mailto:mnazwakurniawan30@email.com">mnazwakurniawan30@email.com</a>
-      </div>
-      <div class="contactCard">
-        <div class="label">Telepon / WhatsApp</div>
-        <a class="value" href="tel:+6285124225671">+62 851-2422-5671</a>
-      </div>
-      <div class="contactCard">
-        <div class="label">Lokasi</div>
-        <div class="value">Balangan, Kalimantan Selatan</div>
-      </div>
-      <div class="contactCard">
-        <div class="label">GitHub</div>
-        <a class="value" href="https://github.com/BSCxReZi">https://github.com/BSCxReZi</a>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="wrap footRow">
-      <span>© 2025 M. Nazwa Kurniawan — LPP TVRI STASIUN KALSEL</span>
-      <span></span>
-    </div>
-  </footer>
+<div class="lb">Kontak</div>
+<h2>Hubungi Saya</h2>
+<dl>
+<div><dt>Email</dt><dd><a href="mailto:mnazwakurniawan30@email.com">mnazwakurniawan30@email.com</a></dd></div>
+<div><dt>Telepon / WhatsApp</dt><dd><a href="tel:+6285124225671">+62 851-2422-5671</a></dd></div>
+<div><dt>Lokasi</dt><dd>Balangan, Kalimantan Selatan</dd></div>
+<div><dt>GitHub</dt><dd><a href="https://github.com/BSCxReZi">https://github.com/BSCxReZi</a></dd></div>
+</dl>
+<div class="b"><a class="btn p" href="https://wa.me/6285124225671" target="_blank" rel="noopener">Kirim pesan lewat WhatsApp</a></div>
 </section>
+</main>
+
+<footer><div class="w">© 2025 M. Nazwa Kurniawan, LPP TVRI STASIUN KALSEL</div></footer>
 
 <script>
-  // mobile nav toggle
-  const navToggle = document.getElementById('navToggle');
-  const navList = document.getElementById('navList');
-  navToggle.addEventListener('click', ()=> navList.classList.toggle('open'));
-  navList.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> navList.classList.remove('open')));
-
-  // active link on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const links = document.querySelectorAll('nav a');
-  window.addEventListener('scroll', ()=>{
-    let current = 'beranda';
-    sections.forEach(sec=>{
-      const top = sec.offsetTop - 90;
-      if(window.scrollY >= top) current = sec.getAttribute('id');
-    });
-    links.forEach(l=>{
-      l.classList.toggle('active', l.getAttribute('href') === '#'+current);
-    });
-  });
+var m=document.getElementById('mn'),b=document.getElementById('bg');
+function c(){m.classList.remove('o');b.setAttribute('aria-expanded','false')}
+b.onclick=function(){var o=m.classList.toggle('o');b.setAttribute('aria-expanded',o)};
+m.onclick=function(e){if(e.target.tagName==='A')c()};
+function off(r){var g=r.querySelector('.b');if(g)g.outerHTML='<span class="off" role="status">Berkas belum diunggah</span>'}
+document.querySelectorAll('.dc').forEach(function(r){var a=r.querySelector('a[href]');if(!a||!window.fetch)return;fetch(a.getAttribute('href'),{method:'HEAD'}).then(function(x){if(!x.ok)off(r)}).catch(function(){})});
+document.onkeydown=function(e){if(e.key==='Escape')c()};
 </script>
-
 </body>
 </html>
